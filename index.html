@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Main 2026 Score to Rank Predictor (Session 1) – Marks, Percentile & Rank | Aspiro by Blackvault</title>
+<meta name="description" content="JEE Main 2026 Score to Rank Predictor – Convert your raw score to NTA percentile & All India Rank for Session 1 2026. Category rank, JEE Advanced eligibility, what-if simulator & more. Trusted by Aspiro, powered by Blackvault. Developed by Adarsh Kushwah.">
+<meta property="og:title" content="JEE Main 2026 Score to Rank Predictor (Session 1) – Aspiro by Blackvault">
+<meta property="og:description" content="Convert JEE Main 2026 attempts → raw score → NTA percentile → All India Rank with category rank, JEE Advanced eligibility, difficulty & shift adjustment, what-if simulator. Aspiro — a trusted Blackvault platform. Developed by Adarsh Kushwah (Animecx).">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aspiro – JEE Main Predictor">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Adarsh Kushwah (Animecx)">
+<meta name="keywords" content="JEE Main 2026 score to rank predictor, JEE Main 2026 marks vs percentile vs rank, JEE Main 2026 Session 1 rank predictor, JEE Main score calculator and rank predictor, JEE Main category rank predictor, JEE Advanced eligibility checker 2026, Aspiro JEE predictor, Blackvault JEE tools, Adarsh Kushwah Animecx">
+<meta name="google-site-verification" content="ScN8hwjgJZkXobODeRZuIRp1O6qDzIDYGRZKMvVAROc" />
+<link rel="canonical" href="">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JEE Main 2026 Score to Rank Predictor – Aspiro",
+  "description": "Convert JEE Main 2026 raw score to NTA percentile and predict All India Rank for Session 1. Includes category rank, JEE Advanced eligibility, what-if simulator & more.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "INR"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Adarsh Kushwah",
+    "alternateName": "Animecx"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Aspiro by Blackvault"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate JEE Main score from questions attempted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We use the official JEE Main Paper 1 marking scheme. For MCQs, each correct answer earns +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry 0 marks. For Numerical/Integer-type questions, each correct answer earns +4 marks with no penalty for wrong or unattempted responses. Maximum possible score is 300."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you convert JEE Main score to percentile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We use a 30-band piecewise model calibrated against CareerPoint 2025 marks-vs-percentile data and cross-referenced with Shiksha 2026 trend analyses. Within each band, linear interpolation is applied. Optional difficulty and shift-based adjustments are also available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you convert percentile to All India Rank?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The percentile-to-rank conversion uses an 11-band non-linear mapping assuming approximately 14 lakh unique candidates, consistent with recent JEE Main cycles. We output a rank range to reflect inherent uncertainty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this predictor official or affiliated with NTA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool is independently developed by Aspiro (a Blackvault platform) and is not affiliated with NTA, JoSAA, CSAB, or any government body. It uses publicly available exam patterns and generalized trend data for estimation purposes only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who developed this JEE Main predictor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This tool was developed by Adarsh Kushwah (known as Animecx), the creator behind Aspiro — a trusted platform by Blackvault focused on building data-inspired education tools for JEE and competitive exam aspirants."
+      }
+    }
+  ]
+}
+</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4338ca;
+  --primary-deeper: #3730a3;
+  --accent: #0d9488;
+  --accent-light: #14b8a6;
+  --accent-dark: #0f766e;
+  --aspiro-gold: #f59e0b;
+  --aspiro-gold-light: #fbbf24;
+  --bg: #f8fafc;
+  --bg-grad: linear-gradient(135deg, #eef2ff 0%, #f8fafc 40%, #f0fdfa 100%);
+  --card: #ffffff;
+  --card-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --card-shadow-hover: 0 8px 32px rgba(0,0,0,0.10);
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --success: #059669;
+  --error: #dc2626;
+  --warning: #d97706;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-pill: 9999px;
+  --font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-grad);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1rem;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.3);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-brand {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  letter-spacing: -0.5px;
+}
+
+.logo-sub {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+nav { display: flex; gap: 0.2rem; }
+
+nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+}
+
+nav a:hover, nav a:focus {
+  color: var(--primary);
+  background: rgba(99,102,241,0.06);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0.25rem;
+}
+
+/* ===== HERO ===== */
+.hero {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: var(--primary-deeper);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 .h1-accent {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  max-width: 740px;
+  margin: 0 auto 1.8rem;
+  line-height: 1.75;
+}
+
+/* Trust Bar */
+.trust-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.trust-badge .tb-icon {
+  font-size: 1rem;
+}
+
+.aspiro-verified {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border-color: rgba(99,102,241,0.2);
+}
+
+.aspiro-verified .verified-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--primary);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aspiro-verified .verified-tick::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.dev-badge {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border-color: rgba(245,158,11,0.25);
+}
+
+.platform-badge {
+  background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+  border-color: rgba(13,148,136,0.2);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+}
+
+/* ===== CALCULATOR CARD ===== */
+.calc-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 2rem;
+  margin-bottom: 3rem;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.calc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--aspiro-gold));
+}
+
+/* Step Indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+}
+
+.step-dot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--border);
+  color: var(--text-muted);
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+
+.step-circle.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(99,102,241,0.35);
+}
+
+.step-circle.done {
+  background: var(--success);
+  color: #fff;
+}
+
+.step-line {
+  width: 44px;
+  height: 3px;
+  background: var(--border);
+  transition: background 0.3s;
+  margin: 0 2px;
+}
+
+.step-line.done { background: var(--success); }
+
+.step-label {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+  text-align: center;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Two Column Layout */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.input-section {
+  margin-bottom: 1.5rem;
+}
+
+/* Section Badges */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+  letter-spacing: 0.3px;
+}
+
+.section-badge.teal {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+}
+
+.section-badge.amber {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.form-group label .hint {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: var(--font);
+  color: var(--text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fafbfd;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+  background: #fff;
+}
+
+.form-group input.input-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220,38,38,0.1);
+}
+
+.error-msg {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: none;
+  font-weight: 500;
+}
+
+.error-msg.visible { display: block; }
+
+/* Pill Toggle */
+.pill-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+.pill-option {
+  display: inline-block;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  background: #fff;
+}
+
+.pill-option:hover {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.pill-option.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.pill-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(99,102,241,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 22px rgba(99,102,241,0.4);
+}
+
+.btn-primary:focus {
+  outline: 3px solid rgba(99,102,241,0.35);
+  outline-offset: 2px;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--primary);
+  border: 2px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary-light);
+  background: rgba(99,102,241,0.04);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn-group {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Results Area */
+.results-area {
+  display: none;
+  margin-top: 2rem;
+}
+
+.results-area.visible { display: block; }
+
+.score-breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.score-card {
+  background: linear-gradient(135deg, #eef2ff, #e8f4f8);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px solid rgba(99,102,241,0.1);
+}
+
+.score-card.total {
+  background: linear-gradient(135deg, var(--primary-deeper), var(--primary));
+  color: #fff;
+  border: none;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.25);
+}
+
+.score-card .sc-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+.score-card .sc-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+  line-height: 1.2;
+}
+
+.score-card .sc-sub {
+  font-size: 0.76rem;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+}
+
+/* Result Panel */
+.result-panel {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  display: none;
+}
+
+.result-panel.visible { display: block; }
+
+.result-panel h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.result-row:last-child { border-bottom: none; }
+
+.result-row .rr-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.result-row .rr-value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+/* Band Explanation */
+.band-explanation {
+  background: linear-gradient(135deg, #f0fdfa, #ecfdf5);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin-top: 1rem;
+  border-left: 4px solid var(--accent);
+}
+
+.band-explanation p {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.band-explanation .band-title {
+  font-weight: 700;
+  color: var(--accent-dark);
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+/* Percentile Bar */
+.percentile-bar-wrap { margin: 1rem 0; }
+
+.percentile-bar-bg {
+  width: 100%;
+  height: 16px;
+  background: var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.percentile-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--primary), var(--primary-light));
+  border-radius: var(--radius-pill);
+  transition: width 0.8s cubic-bezier(0.22,1,0.36,1);
+  min-width: 4px;
+}
+
+.percentile-label {
+  text-align: right;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 0.25rem;
+}
+
+/* Advanced Blocks */
+.adv-block {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem;
+  margin-top: 1rem;
+}
+
+.adv-block h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.adv-block p, .adv-block .ab-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.adv-block .ab-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.adv-block .ab-note {
+  font-size: 0.76rem;
+  font-style: italic;
+  margin-top: 0.35rem;
+}
+
+.eligibility-likely { color: var(--success); }
+.eligibility-borderline { color: var(--warning); }
+.eligibility-unlikely { color: var(--error); }
+
+/* Zone Badges */
+.zone-badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.zone-top { background: #dcfce7; color: #166534; }
+.zone-mid { background: #fef3c7; color: #92400e; }
+.zone-lower { background: #fee2e2; color: #991b1b; }
+
+/* Accuracy Hint */
+.accuracy-hint {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border: 1px solid rgba(99,102,241,0.15);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.accuracy-hint strong { color: var(--primary); }
+
+/* What-If Simulator */
+.whatif-section {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.whatif-toggle {
+  width: 100%;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  border: none;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  cursor: pointer;
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.whatif-toggle:hover { background: #e0e7ff; }
+
+.whatif-toggle .wif-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s;
+  color: var(--primary);
+}
+
+.whatif-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.whatif-body.open {
+  max-height: 800px;
+  padding: 1.25rem;
+}
+
+.whatif-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.wif-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.wif-card:hover { box-shadow: var(--card-shadow); }
+
+.wif-card .wif-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.wif-card .wif-score {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-deeper);
+}
+
+.wif-card .wif-pct {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.15rem;
+}
+
+.wif-card .wif-rank {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.wif-card.highlight {
+  border-color: var(--primary-light);
+  background: #eef2ff;
+}
+
+/* Share Box */
+.share-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem;
+  margin-top: 1rem;
+}
+
+.share-box h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  margin-bottom: 0.5rem;
+}
+
+.share-preview {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  margin-bottom: 0.75rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Toast */
+.copy-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: linear-gradient(135deg, var(--primary-deeper), var(--primary));
+  color: #fff;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Recent Estimates */
+.recent-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  display: none;
+}
+
+.recent-box.visible { display: block; }
+
+.recent-box h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  margin-bottom: 0.75rem;
+}
+
+.recent-entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.recent-entry:last-child { border-bottom: none; }
+
+.recent-entry .re-time {
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  min-width: 100px;
+}
+
+.recent-entry .re-data {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.recent-trend {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== INFO SECTIONS ===== */
+.info-section {
+  margin-bottom: 3rem;
+}
+
+.info-section h2 {
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  font-weight: 800;
+  color: var(--primary-deeper);
+  margin-bottom: 1rem;
+  letter-spacing: -0.3px;
+}
+
+.info-section h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-deeper);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.info-section p, .info-section li {
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.info-section ul, .info-section ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.info-section li { margin-bottom: 0.5rem; }
+
+/* Data Table */
+.data-table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.data-table thead {
+  background: linear-gradient(135deg, var(--primary-deeper), var(--primary));
+}
+
+.data-table th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+}
+
+.data-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text);
+}
+
+.data-table tbody tr:nth-child(even) { background: #f8fafc; }
+.data-table tbody tr:hover { background: #eef2ff; }
+
+.disclaimer-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* FAQ */
+.faq-list { margin-top: 1rem; }
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: var(--card);
+  transition: box-shadow 0.2s;
+}
+
+.faq-item:hover { box-shadow: var(--card-shadow); }
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  line-height: 1.5;
+}
+
+.faq-q:focus { outline: 2px solid var(--primary-light); outline-offset: -2px; }
+
+.faq-q .faq-icon {
+  font-size: 1.3rem;
+  color: var(--primary);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  font-weight: 400;
+}
+
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.faq-item.open .faq-a {
+  max-height: 500px;
+  padding: 0 1.25rem 1rem;
+}
+
+.faq-a p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ===== ASPIRO INLINE TRUST STRIP ===== */
+.aspiro-strip {
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border: 1px solid rgba(99,102,241,0.12);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.aspiro-strip-logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 0.3rem;
+}
+
+.aspiro-strip-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.aspiro-strip-sub strong { color: var(--primary); }
+
+.aspiro-strip-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.aspiro-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: rgba(255,255,255,0.7);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(99,102,241,0.12);
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: linear-gradient(135deg, var(--primary-deeper), #1e1b4b);
+  color: rgba(255,255,255,0.85);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.footer-logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.15rem;
+}
+
+.footer-tagline {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.75rem;
+}
+
+.site-footer a {
+  color: var(--accent-light);
+  text-decoration: none;
+}
+
+.site-footer a:hover { text-decoration: underline; }
+
+.footer-credits {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-credits .fc-dev {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+.footer-credits .fc-dev span {
+  color: var(--aspiro-gold-light);
+}
+
+.footer-disclaimer {
+  max-width: 800px;
+  margin: 1rem auto 0;
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+}
+
+/* Screen Reader */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav.desktop-nav { display: none; }
+  .nav-toggle { display: block; }
+  .mobile-nav {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 1rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    z-index: 99;
+  }
+  .mobile-nav.open { display: flex; flex-direction: column; gap: 0.25rem; }
+  .mobile-nav a { padding: 0.75rem 1rem; font-size: 0.95rem; }
+  .two-col { grid-template-columns: 1fr; }
+  .calc-card { padding: 1.25rem; }
+  .hero { padding: 2rem 1rem 1.5rem; }
+  .step-line { width: 24px; }
+  .step-circle { width: 34px; height: 34px; font-size: 0.75rem; }
+  .score-breakdown { grid-template-columns: 1fr 1fr; }
+  .result-row { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+  .trust-bar { gap: 0.5rem; }
+  .trust-badge { font-size: 0.75rem; padding: 0.3rem 0.65rem; }
+}
+
+@media (max-width: 480px) {
+  .score-breakdown { grid-template-columns: 1fr; }
+  .btn-group { flex-direction: column; }
+  .btn { width: 100%; }
+  .logo-brand { font-size: 1.05rem; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Aspiro by Blackvault – Home">
+      <div class="logo-icon">A</div>
+      <div class="logo-text">
+        <span class="logo-brand">Aspiro</span>
+        <span class="logo-sub">A Blackvault Platform</span>
+      </div>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#calculator">Score to Rank</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#marks-table">Marks vs Percentile</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMobileNav()">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#calculator" onclick="closeMobileNav()">Score to Rank</a>
+    <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
+    <a href="#marks-table" onclick="closeMobileNav()">Marks vs Percentile</a>
+    <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>JEE Main 2026 <span class="h1-accent">Rank & Percentile Predictor</span> – Score to Rank (Session 1)</h1>
+  <p class="hero-subtitle">Convert your question attempts into raw score, estimate your NTA percentile, and predict your All India Rank — with category rank, JEE Advanced eligibility, difficulty & shift adjustment, what-if analysis, and more. Powered by a data-inspired 30-band model aligned with 2024–2026 trends.</p>
+  <div class="trust-bar">
+    <span class="trust-badge aspiro-verified">
+      <span class="verified-tick" aria-label="Verified"></span>
+      Aspiro Verified Tool
+    </span>
+    <span class="trust-badge dev-badge">
+      <span class="tb-icon">⚡</span>
+      Built by Adarsh Kushwah (Animecx)
+    </span>
+    <span class="trust-badge platform-badge">
+      <span class="tb-icon">🛡️</span>
+      Trusted Blackvault Platform
+    </span>
+  </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Calculator -->
+  <section id="calculator" aria-label="JEE Main Score to Rank Calculator">
+    <article class="calc-card">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" role="group" aria-label="Progress steps">
+        <div class="step-dot">
+          <div class="step-circle active" id="stepCircle1">1</div>
+          <span class="step-label">Input</span>
+        </div>
+        <div class="step-line" id="stepLine1"></div>
+        <div class="step-dot">
+          <div class="step-circle" id="stepCircle2">2</div>
+          <span class="step-label">Score</span>
+        </div>
+        <div class="step-line" id="stepLine2"></div>
+        <div class="step-dot">
+          <div class="step-circle" id="stepCircle3">3</div>
+          <span class="step-label">Percentile</span>
+        </div>
+        <div class="step-line" id="stepLine3"></div>
+        <div class="step-dot">
+          <div class="step-circle" id="stepCircle4">4</div>
+          <span class="step-label">Rank</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Inputs -->
+      <div id="step1Panel">
+        <div class="two-col">
+          <div class="input-section">
+            <div class="section-badge">📝 MCQ Questions (60 Total)</div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1rem;">20 MCQs per subject × 3 subjects = 60 MCQs. Marking: +4 correct, −1 incorrect, 0 unattempted.</p>
+            <div class="form-group">
+              <label for="mcqAttempted">Total MCQs Attempted <span class="hint">(max 60)</span></label>
+              <input type="number" id="mcqAttempted" min="0" max="60" value="" placeholder="e.g. 45" autocomplete="off">
+              <div class="error-msg" id="errMcqAttempted"></div>
+            </div>
+            <div class="form-group">
+              <label for="mcqCorrect">Correct MCQs</label>
+              <input type="number" id="mcqCorrect" min="0" max="60" value="" placeholder="e.g. 35" autocomplete="off">
+              <div class="error-msg" id="errMcqCorrect"></div>
+            </div>
+            <div class="form-group">
+              <label for="mcqIncorrect">Incorrect MCQs</label>
+              <input type="number" id="mcqIncorrect" min="0" max="60" value="" placeholder="e.g. 10" autocomplete="off">
+              <div class="error-msg" id="errMcqIncorrect"></div>
+            </div>
+          </div>
+
+          <div class="input-section">
+            <div class="section-badge teal">🔢 Numerical / Integer Questions (30 Total)</div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:1rem;">10 integer-type per subject × 3 = 30 questions pool (answer any 15 or more). Marking: +4 correct, 0 incorrect.</p>
+            <div class="form-group">
+              <label for="numAttempted">Total Numerical Questions Attempted <span class="hint">(max 30)</span></label>
+              <input type="number" id="numAttempted" min="0" max="30" value="" placeholder="e.g. 12" autocomplete="off">
+              <div class="error-msg" id="errNumAttempted"></div>
+            </div>
+            <div class="form-group">
+              <label for="numCorrect">Correct Numerical Questions</label>
+              <input type="number" id="numCorrect" min="0" max="30" value="" placeholder="e.g. 8" autocomplete="off">
+              <div class="error-msg" id="errNumCorrect"></div>
+            </div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">Incorrect numerical = attempted − correct (auto-calculated). No negative marking for numerical questions.</p>
+          </div>
+        </div>
+
+        <!-- Category, Attempt & Difficulty -->
+        <div style="margin-top:0.5rem;">
+          <div class="section-badge amber">⚙️ Advanced Options</div>
+          <div class="two-col" style="margin-top:0.75rem;">
+            <div>
+              <div class="form-group">
+                <label for="categorySelect">Category <span class="hint">(for approximate category rank)</span></label>
+                <select id="categorySelect">
+                  <option value="GEN">General (GEN)</option>
+                  <option value="GEN-EWS">GEN-EWS</option>
+                  <option value="OBC-NCL">OBC-NCL</option>
+                  <option value="SC">SC</option>
+                  <option value="ST">ST</option>
+                  <option value="GEN-PWD">GEN-PWD</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="attemptSelect">Attempt (Session & Shift) <span class="hint">(shift-aware adjustment)</span></label>
+                <select id="attemptSelect">
+                  <option value="s1-jan-1">Session 1 – Jan Shift 1</option>
+                  <option value="s1-jan-2" selected>Session 1 – Jan Shift 2</option>
+                  <option value="s1-apr-1">Session 1 – April Shift 1</option>
+                  <option value="s1-apr-2">Session 1 – April Shift 2</option>
+                </select>
+              </div>
+              <p style="font-size:0.76rem;color:var(--text-muted);margin-top:0.25rem;">Shift-aware: Different sessions/shifts often have slightly different difficulty levels. Aspiro tweaks score→percentile mapping lightly depending on the chosen attempt.</p>
+            </div>
+            <div>
+              <div class="form-group">
+                <label>Paper Difficulty <span class="hint">(how did this paper feel?)</span></label>
+                <div class="pill-group" id="difficultyPills">
+                  <label class="pill-option" data-val="tough">
+                    <input type="radio" name="difficulty" value="tough"> Tough
+                  </label>
+                  <label class="pill-option active" data-val="moderate">
+                    <input type="radio" name="difficulty" value="moderate" checked> Moderate
+                  </label>
+                  <label class="pill-option" data-val="easy">
+                    <input type="radio" name="difficulty" value="easy"> Easy
+                  </label>
+                </div>
+              </div>
+              <p style="font-size:0.76rem;color:var(--text-muted);margin-top:0.5rem;">Difficulty adjustment slightly shifts your percentile estimate to approximate how NTA normalization accounts for easier or tougher shifts. "Moderate" is the baseline.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnCalculate" onclick="calculateScore()">
+            Calculate Score →
+          </button>
+        </div>
+      </div>
+
+      <!-- Results - Score -->
+      <div class="results-area" id="scoreResults" aria-live="polite">
+        <h2 style="font-size:1.2rem;font-weight:700;color:var(--primary-deeper);margin-bottom:0.5rem;">📊 Score Breakdown</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">Computed using NTA-style marking: MCQ (+4 correct / −1 incorrect / 0 unattempted) and Numerical (+4 correct / 0 incorrect), as per official JEE Main information bulletin summaries. This calculation follows the Aspiro estimation engine.</p>
+        <div class="score-breakdown">
+          <div class="score-card">
+            <div class="sc-label">MCQ Score</div>
+            <div class="sc-value" id="mcqScoreVal">–</div>
+            <div class="sc-sub" id="mcqScoreSub"></div>
+          </div>
+          <div class="score-card">
+            <div class="sc-label">Numerical Score</div>
+            <div class="sc-value" id="numScoreVal">–</div>
+            <div class="sc-sub" id="numScoreSub"></div>
+          </div>
+          <div class="score-card total">
+            <div class="sc-label">Total Raw Score</div>
+            <div class="sc-value" id="totalScoreVal">–</div>
+            <div class="sc-sub">out of 300</div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="btnEstimate" onclick="estimatePercentileAndRank()">
+            Estimate Percentile & Rank →
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="resetCalculator()">
+            ← Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Results - Percentile & Rank -->
+      <div class="result-panel" id="percentileRankPanel" aria-live="polite">
+        <h3>📈 Estimated Percentile</h3>
+        <div class="result-row">
+          <span class="rr-label">Your Raw Score</span>
+          <span class="rr-value" id="resScore">–</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Estimated NTA Percentile</span>
+          <span class="rr-value" id="resPercentile">–</span>
+        </div>
+        <div class="result-row" id="resDiffRow" style="display:none;">
+          <span class="rr-label">Difficulty & Shift Adjustment</span>
+          <span class="rr-value" id="resDiffAdj" style="font-size:0.9rem;color:var(--warning);">–</span>
+        </div>
+        <div class="percentile-bar-wrap">
+          <div class="percentile-bar-bg">
+            <div class="percentile-bar-fill" id="pBarFill" style="width:0%"></div>
+          </div>
+          <div class="percentile-label" id="pBarLabel">0%</div>
+        </div>
+
+        <h3 style="margin-top:1.5rem;">🏆 Estimated All India Rank</h3>
+        <div class="result-row">
+          <span class="rr-label">CRL (Common Rank List) Range</span>
+          <span class="rr-value" id="resRank">–</span>
+        </div>
+        <div class="result-row" id="resCatRow">
+          <span class="rr-label">Approx. Category Rank Range</span>
+          <span class="rr-value" id="resCatRank" style="font-size:0.95rem;">–</span>
+        </div>
+        <div class="result-row">
+          <span class="rr-label">Position Insight</span>
+          <span class="rr-value" id="resPosition" style="font-size:0.95rem;color:var(--accent);">–</span>
+        </div>
+
+        <div class="band-explanation" id="bandExplanation">
+          <p class="band-title" id="bandTitle">–</p>
+          <p id="bandText">–</p>
+        </div>
+
+        <!-- JEE Advanced Eligibility -->
+        <div class="adv-block" id="advancedHintBlock">
+          <h4>🎯 JEE Advanced 2026 Eligibility Indicator</h4>
+          <div class="ab-value" id="advEligibility">–</div>
+          <p id="advEligText">–</p>
+          <p class="ab-note">This is only a convenience indicator by Aspiro. Final JEE Advanced eligibility depends on official NTA ranks, category-wise distribution (GEN-EWS 10%, OBC-NCL 27%, SC 15%, ST 7.5%, remaining ~40.5% open), age/attempt rules, and latest IIT/JoSAA notifications.</p>
+        </div>
+
+        <!-- College Zone -->
+        <div class="adv-block" id="collegeZoneBlock">
+          <h4>🏛️ College Zone Indicator</h4>
+          <div id="collegeZoneBadge"></div>
+          <p id="collegeZoneText">–</p>
+          <p class="ab-note">These are broad narrative zones by Aspiro, not actual college predictions. For colleges, combine this range with JoSAA/CSAB cutoffs and trusted college predictors like Careers360, CollegePravesh, Vedantu, etc.</p>
+        </div>
+
+        <!-- Accuracy Hint -->
+        <div class="accuracy-hint" id="accuracyHintBlock">
+          <strong>📐 Aspiro Sensitivity Insight:</strong> <span id="accuracyHintText">–</span>
+        </div>
+
+        <!-- What-If Simulator -->
+        <div class="whatif-section" id="whatifSection">
+          <button type="button" class="whatif-toggle" onclick="toggleWhatIf()">
+            🔮 What-If Score Simulator
+            <span class="wif-icon" id="wifIcon">+</span>
+          </button>
+          <div class="whatif-body" id="whatifBody">
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem;">See how ±10 and ±20 marks shift your percentile and rank. Uses the same Aspiro model — no new logic.</p>
+            <div class="whatif-cards" id="whatifCards"></div>
+          </div>
+        </div>
+
+        <!-- Share Snapshot -->
+        <div class="share-box" id="shareBox">
+          <h4>📋 Shareable Result Snapshot</h4>
+          <div class="share-preview" id="sharePreview">–</div>
+          <div class="btn-group" style="margin-top:0;">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copySnapshot('whatsapp')">📱 Copy for WhatsApp</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copySnapshot('plain')">📄 Copy Plain Text</button>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="resetCalculator()">
+            ← Start Over
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Estimates -->
+      <div class="recent-box" id="recentBox">
+        <h4>📊 Your Recent Estimates (Aspiro History)</h4>
+        <div id="recentEntries"></div>
+        <div class="recent-trend" id="recentTrend" style="display:none;"></div>
+      </div>
+
+      <div aria-live="polite" class="sr-only" id="srAnnounce"></div>
+
+    </article>
+  </section>
+
+  <!-- Aspiro Trust Strip -->
+  <div class="aspiro-strip">
+    <div class="aspiro-strip-logo">Aspiro</div>
+    <p class="aspiro-strip-sub">A <strong>Blackvault</strong> platform for data-inspired education tools — built by <strong>Adarsh Kushwah (Animecx)</strong> to help JEE aspirants make smarter, more informed decisions during their preparation journey.</p>
+    <div class="aspiro-strip-tags">
+      <span class="aspiro-tag">✅ Independent & Unbiased</span>
+      <span class="aspiro-tag">🔒 100% Client-Side</span>
+      <span class="aspiro-tag">📊 Data-Inspired Model</span>
+      <span class="aspiro-tag">🇮🇳 Built for Indian Students</span>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="info-section">
+    <h2>How the Aspiro JEE Main Score to Rank Predictor Works</h2>
+    <p>The Aspiro predictor uses the <strong>NTA-style JEE Main Paper 1 (B.E./B.Tech) marking scheme</strong> as summarised in official information bulletins and exam-pattern guides. For MCQs (Section A), you earn <strong>+4 marks</strong> for each correct response and lose <strong>1 mark</strong> for each incorrect one, with 0 for unattempted questions. For Numerical / Integer-type questions (Section B), you earn <strong>+4 marks</strong> for each correct answer with <strong>no negative marking</strong> for wrong or unattempted responses. The total raw score is clamped between 0 and 300.</p>
+    <p>Once your raw score is computed, Aspiro maps it to an <strong>estimated NTA percentile</strong> using a highly granular 30-band piecewise model calibrated against CareerPoint's published 2025 marks-vs-percentile data and cross-referenced with Shiksha's 2026 trend analyses. For example, scores in the 281–300 zone correspond to roughly 99.99–100 percentile, scores around 201–210 map to approximately 99.79–99.84 percentile, and mid-range scores around 61–70 sit near the 87–91 percentile zone. The tool also applies <strong>shift-aware adjustments</strong> (±0.15 percentile) and <strong>difficulty-based adjustments</strong> (±0.8 percentile) to account for variation across sessions and shifts.</p>
+    <p>The estimated percentile is then converted into an <strong>All India Rank (AIR) range</strong> using an 11-band non-linear percentile-to-rank mapping. This mapping assumes approximately <strong>14 lakh (1,400,000) unique candidates</strong> across JEE Main sessions, consistent with candidate counts reported for the 2024 and 2025 cycles. Because rank compression is extreme at higher percentiles — a tiny percentile gap above 99 can span thousands of ranks — Aspiro uses tighter ±5% margins near the top and wider ±15–18% margins at lower percentile zones.</p>
+    <p>Beyond basic rank estimation, the tool provides <strong>approximate category rank</strong> (using JEE Main 2026 reservation percentages: OBC-NCL 27%, SC 15%, ST 7.5%, GEN-EWS 10%), a <strong>JEE Advanced eligibility indicator</strong> (based on the top 2,50,000 shortlisting rule), a <strong>college zone indicator</strong>, a <strong>what-if simulator</strong> showing how ±10/20 marks affect outcomes, a <strong>sensitivity insight</strong>, and <strong>local history tracking</strong>. This is <strong>not an official NTA tool</strong> — it is an independent, data-inspired predictor built by <strong>Adarsh Kushwah (Animecx)</strong> under the <strong>Aspiro</strong> brand, a trusted <strong>Blackvault</strong> platform.</p>
+  </section>
+
+  <!-- Mini Guides -->
+  <section id="mini-guides" class="info-section">
+    <h2>Mini Guide: How to Convert JEE Main Score to Rank Step-by-Step</h2>
+    <ol>
+      <li><strong>Calculate your raw score</strong> using the NTA marking scheme: +4 per correct MCQ, −1 per incorrect MCQ, +4 per correct numerical (no negative marking), 0 for unattempted. Total is out of 300.</li>
+      <li><strong>Map your score to an estimated percentile</strong> using data-inspired score bands. Higher scores compress into very narrow percentile zones near 99.9+, while mid-range scores spread across broader percentile bands. Aspiro uses 30 calibrated bands aligned with CareerPoint and Shiksha trend analyses.</li>
+      <li><strong>Adjust for paper difficulty and shift</strong>. A tougher-than-average paper often means the same raw score yields a slightly better percentile (since fewer candidates score high). Aspiro applies a small ±0.8% adjustment for difficulty and ±0.15% for shift variation.</li>
+      <li><strong>Convert percentile to All India Rank (CRL)</strong> using total candidate count (~14 lakh) and non-linear compression bands. Near the top, tiny percentile differences mean thousands of rank positions.</li>
+      <li><strong>Estimate your approximate category rank</strong> by scaling CRL rank using reservation percentages (OBC-NCL 27%, SC 15%, ST 7.5%, GEN-EWS 10%) as a rough proxy for category pool size.</li>
+      <li><strong>Cross-reference with cutoffs</strong>. Use your estimated rank along with JoSAA/CSAB cutoff archives and tools like Careers360 or CollegePravesh to explore realistic college and branch options based on your profile.</li>
+    </ol>
+
+    <h3>Common Mistakes Students Make with Rank Predictors</h3>
+    <ul>
+      <li><strong>Using mock test scores as if they were official JEE Main scores.</strong> Mock tests vary wildly in difficulty and don't reflect the actual candidate pool. Treat mock-based predictions as very rough indicators only.</li>
+      <li><strong>Ignoring shift and session difficulty.</strong> Two students with the same raw score in different shifts may get different percentiles due to NTA's normalization. Always consider difficulty context.</li>
+      <li><strong>Confusing category rank with CRL rank.</strong> Your CRL (Common Rank List) rank is your overall position. Category rank reflects your position within your reservation category pool only. College cutoffs use both.</li>
+      <li><strong>Treating predictions as guaranteed college admissions.</strong> No predictor — including Aspiro — can guarantee a specific college seat. Actual outcomes depend on counselling rounds, seat availability, category, home state, and preference order.</li>
+      <li><strong>Not checking multiple sources.</strong> No single predictor model is perfect. Cross-reference estimates from multiple credible platforms (Careers360, Allen, Vedantu, etc.) for a more balanced picture.</li>
+    </ul>
+  </section>
+
+  <!-- Marks vs Percentile Table -->
+  <section id="marks-table" class="info-section">
+    <h2>Marks vs Percentile vs Rank – Conceptual Overview (2024–2026 Trends)</h2>
+    <p>The table below offers a granular, data-inspired overview of how JEE Main raw scores typically correspond to NTA percentiles and approximate All India Ranks. These ranges are calibrated by Aspiro against CareerPoint's 2025 marks-vs-percentile data and cross-referenced with Shiksha's 2026 trend analyses. They are <strong>not official cutoff numbers</strong> — actual values depend on session difficulty, candidate count, and NTA's normalization.</p>
+    <div class="data-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Score Range (out of 300)</th>
+            <th>Approx. Percentile Range</th>
+            <th>Approx. AIR Range</th>
+            <th>Competitive Zone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>281 – 300</strong></td><td>99.99 – 100</td><td>~1 – 200</td><td>Elite — Top ranks nationally</td></tr>
+          <tr><td><strong>271 – 280</strong></td><td>99.994 – 99.997</td><td>~100 – 500</td><td>Near-perfect — Top 500</td></tr>
+          <tr><td><strong>261 – 270</strong></td><td>99.99 – 99.994</td><td>~200 – 900</td><td>Exceptional — IIT-ready zone</td></tr>
+          <tr><td><strong>251 – 260</strong></td><td>99.977 – 99.988</td><td>~500 – 2,000</td><td>Outstanding — Top NITs</td></tr>
+          <tr><td><strong>241 – 250</strong></td><td>99.96 – 99.975</td><td>~800 – 3,000</td><td>Excellent — Premier NIT branches</td></tr>
+          <tr><td><strong>221 – 240</strong></td><td>99.90 – 99.95</td><td>~1,500 – 5,000</td><td>Very strong — Top NITs / IIITs</td></tr>
+          <tr><td><strong>201 – 220</strong></td><td>99.79 – 99.89</td><td>~3,000 – 8,000</td><td>Strong — NITs / IIITs / GFTIs</td></tr>
+          <tr><td><strong>181 – 200</strong></td><td>99.59 – 99.78</td><td>~5,000 – 15,000</td><td>Competitive — NITs / GFTIs</td></tr>
+          <tr><td><strong>161 – 180</strong></td><td>99.27 – 99.57</td><td>~8,000 – 20,000</td><td>Above-competitive — Multiple NITs</td></tr>
+          <tr><td><strong>141 – 160</strong></td><td>98.73 – 99.23</td><td>~15,000 – 40,000</td><td>Moderate-strong — GFTIs / newer NITs</td></tr>
+          <tr><td><strong>121 – 140</strong></td><td>97.81 – 98.66</td><td>~30,000 – 70,000</td><td>Moderate — GFTIs / State colleges</td></tr>
+          <tr><td><strong>101 – 120</strong></td><td>96.20 – 97.68</td><td>~50,000 – 1,20,000</td><td>Decent — State / Private options</td></tr>
+          <tr><td><strong>81 – 100</strong></td><td>93.47 – 96.06</td><td>~1,00,000 – 2,00,000</td><td>Above average — State engineering</td></tr>
+          <tr><td><strong>61 – 80</strong></td><td>87.51 – 93.15</td><td>~1,50,000 – 3,50,000</td><td>Average — State / Private colleges</td></tr>
+          <tr><td><strong>41 – 60</strong></td><td>73.29 – 86.90</td><td>~3,00,000 – 6,00,000</td><td>Below average — Private colleges</td></tr>
+          <tr><td><strong>21 – 40</strong></td><td>37.69 – 71.30</td><td>~5,00,000 – 10,00,000</td><td>Low — Limited central options</td></tr>
+          <tr><td><strong>1 – 20</strong></td><td>0.84 – 33.22</td><td>~10,00,000 – 14,00,000</td><td>Very low — Needs improvement</td></tr>
+          <tr><td><strong>0</strong></td><td>Below 1.0</td><td>~14,00,000+</td><td>Significant improvement needed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaimer-note">* This table is a data-inspired conceptual approximation by Aspiro, calibrated against CareerPoint's 2025 marks-vs-percentile analysis and Shiksha's 2026 trend report. Actual percentiles and ranks depend on the difficulty level of the specific session, total number of candidates (~14 lakh in recent cycles), and NTA's normalization process. Aspiro is not affiliated with or endorsed by NTA.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="info-section">
+    <h2>Frequently Asked Questions – Aspiro JEE Main 2026 Predictor</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How do you calculate JEE Main score from questions attempted?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Aspiro uses the official JEE Main Paper 1 marking scheme. For MCQs (Multiple Choice Questions), each correct answer earns +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry 0 marks. For Numerical/Integer-type questions, each correct answer earns +4 marks with no penalty for wrong or unattempted responses. The total is computed as MCQ score + Numerical score, giving a maximum possible score of 300.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How do you convert JEE Main score to percentile?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Aspiro uses a highly granular 30-band piecewise model calibrated against CareerPoint's published 2025 marks-vs-percentile data and cross-referenced with Shiksha's 2026 trend analyses. For example, scores in the 281–300 zone map to roughly 99.99–100 percentile, 201–210 maps to approximately 99.79–99.84, and 61–70 sits near the 87.5–90.7 percentile zone. Within each band, we apply linear interpolation. The tool also applies optional difficulty (±0.8 percentile) and shift-based (±0.15 percentile) adjustments. The exact implementation is Aspiro's own — no single source's table is directly copied into the UI.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How do you convert percentile to All India Rank?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>The percentile-to-rank conversion uses an 11-band non-linear mapping assuming approximately 14 lakh (1,400,000) unique candidates, consistent with recent JEE Main cycles. Rank compression is severe near the top — the gap between 99.5 and 99.9 percentile can span over 6,000 ranks. Aspiro uses tighter ±5% margins above 99.5 percentile and wider ±15–18% margins at lower zones. We output a rank range (lower–upper bound) rather than a single number to reflect inherent uncertainty.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How does the category rank estimate work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Aspiro approximates your category rank by scaling your CRL (Common Rank List) position using JEE Main 2026 reservation percentages as a proxy for category pool size: OBC-NCL ~27%, SC ~15%, ST ~7.5%, GEN-EWS ~10%, GEN-PWD ~3%. This is a rough approximation — real category ranks are published only by NTA/JoSAA after each session and depend on the actual distribution of candidates across categories. Use this as a directional estimate only.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How does the JEE Advanced eligibility indicator work?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>JEE Advanced 2026 requires candidates to be among the top 2,50,000 in JEE Main Paper 1 (category-wise: GEN-EWS 10%, OBC-NCL 27%, SC 15%, ST 7.5%, remaining ~40.5% open). Aspiro's indicator checks whether your estimated CRL rank range falls within, overlaps, or is entirely beyond the top 2,50,000 threshold. It shows "Likely Eligible," "Borderline," or "Unlikely" accordingly. This is a convenience indicator only — final eligibility depends on official NTA ranks and latest IIT/JoSAA notifications.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Is this predictor official or affiliated with NTA?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>No. This tool is independently developed by Adarsh Kushwah (Animecx) under the Aspiro brand — a trusted Blackvault platform. It is not affiliated with, endorsed by, or connected to the National Testing Agency (NTA), JoSAA, CSAB, or any government body. It uses publicly available exam patterns and generalized trend data for estimation purposes only. For official results and percentiles, always refer to the NTA JEE Main official website.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Who built this tool?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>This JEE Main 2026 Score to Rank Predictor was developed by <strong>Adarsh Kushwah</strong>, also known as <strong>Animecx</strong>. He is the creator behind <strong>Aspiro</strong> — a trusted education tools platform by <strong>Blackvault</strong> — focused on building data-inspired, independent tools for JEE and competitive exam aspirants. All computations run entirely on your device — no data is sent to any server.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Can I predict my college from this rank?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>This tool estimates your All India Rank and approximate category rank, not specific college admissions. College admission depends on your rank, category, home state, branch preference, and the counselling process (JoSAA/CSAB for central institutes, or state-level counselling). We recommend using the estimated rank along with tools like the JoSAA cutoff archive, Careers360 college predictor, or CollegePravesh to explore realistic college options based on your profile.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Does my category (OBC/SC/ST/EWS) change my CRL rank?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Your All India Rank (CRL – Common Rank List) is the same regardless of category. However, the closing ranks for admission to specific institutes and branches differ by category. Reserved category candidates may secure admission at higher CRL ranks compared to general category candidates for the same seat. Aspiro estimates both CRL rank and an approximate category rank; for official category-specific cutoffs, refer to JoSAA's opening and closing rank data.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          What does the difficulty adjustment do?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>The difficulty adjustment applies a small percentile shift (±0.8 points) based on your perception of the paper's difficulty. If the paper felt "Tough," the same raw score likely beats more candidates (slightly higher percentile). If it felt "Easy," more candidates may have scored similarly (slightly lower percentile). This mirrors how NTA's normalization across shifts works in principle, though the actual normalization process is more complex. "Moderate" applies no adjustment.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          How accurate is the Aspiro predictor compared to actual results?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Aspiro uses a 30-band percentile model calibrated against CareerPoint's 2025 marks-vs-percentile data and Shiksha's 2026 trend report, plus an 11-band rank mapping with realistic candidate counts (~14 lakh). It is likely more granular than most publicly available tools. However, actual percentiles and ranks can still vary based on session difficulty, exact candidate count, and NTA's normalization. Treat Aspiro outputs as informed indicative ranges — most useful for self-assessment during preparation, not as a substitute for official NTA results.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Is there negative marking for numerical/integer-type questions?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>No. As per the current JEE Main marking scheme, numerical/integer-type questions carry +4 marks for a correct answer and 0 marks for an incorrect or unattempted answer. There is no negative marking for these questions. Negative marking (−1) applies only to MCQ-type questions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">
+          Does this tool store my data?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Aspiro optionally stores your last 5 estimates in your browser's localStorage for your convenience only (the "Your Recent Estimates" feature). No data is sent to any server, no cookies are used, and no personal information is collected. Everything runs 100% on your device. You can clear this history by clearing your browser's local storage for this page.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-logo">Aspiro</div>
+  <div class="footer-tagline">A Trusted Blackvault Platform · JEE Main 2026 Score to Rank Predictor (Session 1)</div>
+  <p><a href="#faq">Read FAQ & Disclaimer</a></p>
+  <div class="footer-credits">
+    <p class="fc-dev">Developed with ❤️ by <span>Adarsh Kushwah (Animecx)</span></p>
+    <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:0.25rem;">© 2026 Aspiro by Blackvault. All rights reserved.</p>
+  </div>
+  <div class="footer-disclaimer">
+    <p>This tool is an independent estimate developed by Adarsh Kushwah (Animecx) under the Aspiro brand — a Blackvault platform — for informational and self-assessment purposes only. It uses publicly available JEE Main exam patterns and generalized percentile-rank trend data calibrated against CareerPoint and Shiksha analyses. It is not affiliated with, endorsed by, or connected to NTA (National Testing Agency), JoSAA, CSAB, or any government body. Actual percentiles and ranks are determined solely by NTA based on the specific examination session. Users are advised to refer to official NTA communications for authoritative results.</p>
+  </div>
+</footer>
+
+<!-- Copy Toast -->
+<div class="copy-toast" id="copyToast">Copied to clipboard!</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== MOBILE NAV =====
+  window.toggleMobileNav = function() {
+    var nav = document.getElementById('mobileNav');
+    var btn = document.querySelector('.nav-toggle');
+    var isOpen = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+  };
+  window.closeMobileNav = function() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.querySelector('.nav-toggle').setAttribute('aria-expanded', 'false');
+  };
+
+  // ===== FAQ TOGGLE =====
+  window.toggleFaq = function(btn) {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+  };
+
+  // ===== DIFFICULTY PILL TOGGLE =====
+  document.querySelectorAll('#difficultyPills .pill-option').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('#difficultyPills .pill-option').forEach(function(p) { p.classList.remove('active'); });
+      pill.classList.add('active');
+      pill.querySelector('input').checked = true;
+    });
+  });
+
+  // ===== WHAT-IF TOGGLE =====
+  window.toggleWhatIf = function() {
+    var body = document.getElementById('whatifBody');
+    var icon = document.getElementById('wifIcon');
+    if (body.classList.contains('open')) {
+      body.classList.remove('open');
+      body.style.maxHeight = '0';
+      body.style.padding = '0 1.25rem';
+      icon.textContent = '+';
+    } else {
+      body.classList.add('open');
+      body.style.maxHeight = '800px';
+      body.style.padding = '1.25rem';
+      icon.textContent = '−';
+    }
+  };
+
+  // ===== HELPERS =====
+  function getInt(id) {
+    var v = document.getElementById(id).value.trim();
+    if (v === '') return NaN;
+    return parseInt(v, 10);
+  }
+
+  function showError(id, msg) {
+    var el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('visible');
+    var input = el.previousElementSibling;
+    if (input && (input.tagName === 'INPUT' || input.tagName === 'SELECT')) input.classList.add('input-error');
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.error-msg').forEach(function(m) { m.classList.remove('visible'); m.textContent = ''; });
+    document.querySelectorAll('.form-group input, .form-group select').forEach(function(i) { i.classList.remove('input-error'); });
+  }
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function announce(text) {
+    document.getElementById('srAnnounce').textContent = text;
+  }
+
+  // ===== STEP MANAGEMENT =====
+  function setStep(n) {
+    for (var i = 1; i <= 4; i++) {
+      var c = document.getElementById('stepCircle' + i);
+      c.classList.remove('active', 'done');
+      if (i < n) c.classList.add('done');
+      else if (i === n) c.classList.add('active');
+    }
+    for (var j = 1; j <= 3; j++) {
+      var l = document.getElementById('stepLine' + j);
+      l.classList.remove('done');
+      if (j < n) l.classList.add('done');
+    }
+  }
+
+  // ===== STATE =====
+  var computedScore = null;
+  var computedMcqScore = null;
+  var computedNumScore = null;
+  var lastResultData = null;
+
+  // ===== SCORE CALCULATION =====
+  window.calculateScore = function() {
+    clearErrors();
+    var valid = true;
+
+    var mcqAttempted = getInt('mcqAttempted');
+    var mcqCorrect = getInt('mcqCorrect');
+    var mcqIncorrect = getInt('mcqIncorrect');
+    var numAttempted = getInt('numAttempted');
+    var numCorrect = getInt('numCorrect');
+
+    if (isNaN(mcqAttempted) || mcqAttempted < 0) {
+      showError('errMcqAttempted', 'Enter a valid integer (0–60).');
+      valid = false;
+    } else if (mcqAttempted > 60) {
+      showError('errMcqAttempted', 'Maximum MCQs available: 60.');
+      valid = false;
+    }
+
+    if (isNaN(mcqCorrect) || mcqCorrect < 0) {
+      showError('errMcqCorrect', 'Enter a valid number.');
+      valid = false;
+    } else if (!isNaN(mcqAttempted) && mcqCorrect > mcqAttempted) {
+      showError('errMcqCorrect', 'Correct MCQs cannot exceed attempted (' + mcqAttempted + ').');
+      valid = false;
+    }
+
+    if (isNaN(mcqIncorrect) || mcqIncorrect < 0) {
+      showError('errMcqIncorrect', 'Enter a valid number.');
+      valid = false;
+    } else if (!isNaN(mcqAttempted) && !isNaN(mcqCorrect)) {
+      if (mcqCorrect + mcqIncorrect > mcqAttempted) {
+        showError('errMcqIncorrect', 'Correct + Incorrect cannot exceed attempted (' + mcqAttempted + ').');
+        valid = false;
+      }
+      if (mcqCorrect + mcqIncorrect > 60) {
+        showError('errMcqIncorrect', 'Total correct + incorrect cannot exceed 60.');
+        valid = false;
+      }
+    }
+
+    if (isNaN(numAttempted) || numAttempted < 0) {
+      showError('errNumAttempted', 'Enter a valid integer (0–30).');
+      valid = false;
+    } else if (numAttempted > 30) {
+      showError('errNumAttempted', 'Maximum numerical questions: 30.');
+      valid = false;
+    }
+
+    if (isNaN(numCorrect) || numCorrect < 0) {
+      showError('errNumCorrect', 'Enter a valid number.');
+      valid = false;
+    } else if (!isNaN(numAttempted) && numCorrect > numAttempted) {
+      showError('errNumCorrect', 'Correct cannot exceed attempted (' + numAttempted + ').');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    var mcqScore = (mcqCorrect * 4) - (mcqIncorrect * 1);
+    var numScore = numCorrect * 4;
+    var totalScore = mcqScore + numScore;
+    totalScore = Math.max(0, Math.min(300, totalScore));
+
+    computedScore = totalScore;
+    computedMcqScore = mcqScore;
+    computedNumScore = numScore;
+
+    document.getElementById('mcqScoreVal').textContent = mcqScore;
+    document.getElementById('mcqScoreSub').textContent = mcqCorrect + ' correct, ' + mcqIncorrect + ' incorrect';
+    document.getElementById('numScoreVal').textContent = numScore;
+    var numIncorrect = numAttempted - numCorrect;
+    document.getElementById('numScoreSub').textContent = numCorrect + ' correct, ' + numIncorrect + ' incorrect (no penalty)';
+    document.getElementById('totalScoreVal').textContent = totalScore;
+
+    var sr = document.getElementById('scoreResults');
+    sr.classList.add('visible');
+    sr.classList.add('animate-in');
+
+    document.getElementById('percentileRankPanel').classList.remove('visible');
+
+    setStep(2);
+
+    announce('Score calculated. MCQ score: ' + mcqScore + '. Numerical score: ' + numScore + '. Total raw score: ' + totalScore + ' out of 300.');
+
+    sr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ===== PERCENTILE ESTIMATION — 30-band piecewise model =====
+  function estimatePercentileFromScore(score, attempt) {
+    var s = Math.max(0, Math.min(300, score));
+
+    var bands = [
+      [291, 300, 99.9999, 100.00],
+      [281, 290, 99.99,   99.9999],
+      [271, 280, 99.994,  99.997],
+      [263, 270, 99.990,  99.994],
+      [251, 262, 99.977,  99.988],
+      [241, 250, 99.96,   99.975],
+      [231, 240, 99.93,   99.95],
+      [221, 230, 99.90,   99.92],
+      [211, 220, 99.85,   99.89],
+      [201, 210, 99.79,   99.84],
+      [191, 200, 99.71,   99.78],
+      [181, 190, 99.59,   99.68],
+      [171, 180, 99.45,   99.57],
+      [161, 170, 99.27,   99.43],
+      [151, 160, 99.02,   99.23],
+      [141, 150, 98.73,   98.99],
+      [131, 140, 98.31,   98.66],
+      [121, 130, 97.81,   98.25],
+      [111, 120, 97.14,   97.68],
+      [101, 110, 96.20,   96.97],
+      [91,  100, 95.00,   96.06],
+      [81,   90, 93.47,   94.75],
+      [71,   80, 91.07,   93.15],
+      [61,   70, 87.51,   90.70],
+      [51,   60, 82.02,   86.90],
+      [41,   50, 73.29,   80.98],
+      [31,   40, 58.15,   71.30],
+      [21,   30, 37.69,   56.56],
+      [11,   20, 13.49,   33.22],
+      [0,    10, 0.00,    9.69]
+    ];
+
+    var percentile = 0;
+
+    for (var i = 0; i < bands.length; i++) {
+      var b = bands[i];
+      var bMin = b[0], bMax = b[1], pMin = b[2], pMax = b[3];
+
+      if (s >= bMin && s <= bMax) {
+        var range = bMax - bMin;
+        var t = (range > 0) ? (s - bMin) / range : 0.5;
+        percentile = pMin + (pMax - pMin) * t;
+        break;
+      }
+    }
+
+    if (attempt) {
+      var shiftDelta = 0;
+      if (attempt === 's1-jan-1') shiftDelta = +0.08;
+      else if (attempt === 's1-jan-2') shiftDelta = 0;
+      else if (attempt === 's1-apr-1') shiftDelta = -0.05;
+      else if (attempt === 's1-apr-2') shiftDelta = +0.12;
+      percentile += shiftDelta;
+    }
+
+    percentile = Math.max(0, Math.min(100, percentile));
+    return Math.round(percentile * 10000) / 10000;
+  }
+
+  // ===== DIFFICULTY ADJUSTMENT =====
+  function applyDifficultyAdjustment(percentile, difficulty) {
+    var delta = 0;
+    if (difficulty === 'tough') delta = +0.8;
+    else if (difficulty === 'easy') delta = -0.8;
+    var adjusted = Math.max(0, Math.min(100, percentile + delta));
+    return Math.round(adjusted * 10000) / 10000;
+  }
+
+  // ===== RANK ESTIMATION — 11-band =====
+  function getEstimatedRankRange(percentile) {
+    var p = Math.max(0, Math.min(100, percentile));
+    var TOTAL = 1400000;
+
+    var bands = [
+      { minP: 99.90, maxP: 100.00, minR: 1,       maxR: 2000    },
+      { minP: 99.50, maxP: 99.89,  minR: 2000,    maxR: 8000    },
+      { minP: 99.00, maxP: 99.49,  minR: 8000,    maxR: 20000   },
+      { minP: 98.00, maxP: 98.99,  minR: 20000,   maxR: 50000   },
+      { minP: 96.00, maxP: 97.99,  minR: 50000,   maxR: 100000  },
+      { minP: 94.00, maxP: 95.99,  minR: 100000,  maxR: 160000  },
+      { minP: 90.00, maxP: 93.99,  minR: 160000,  maxR: 250000  },
+      { minP: 80.00, maxP: 89.99,  minR: 250000,  maxR: 500000  },
+      { minP: 60.00, maxP: 79.99,  minR: 500000,  maxR: 900000  },
+      { minP: 40.00, maxP: 59.99,  minR: 900000,  maxR: 1200000 },
+      { minP: 0.00,  maxP: 39.99,  minR: 1200000, maxR: TOTAL   }
+    ];
+
+    var centralRank = TOTAL;
+    var lowFactor = 0.90;
+    var highFactor = 1.10;
+
+    for (var i = 0; i < bands.length; i++) {
+      var b = bands[i];
+      if (p >= b.minP && p <= b.maxP) {
+        var range = b.maxP - b.minP;
+        var t = (range > 0) ? (p - b.minP) / range : 0.5;
+        centralRank = b.maxR - t * (b.maxR - b.minR);
+
+        if (p >= 99.50) {
+          lowFactor = 0.95; highFactor = 1.05;
+        } else if (p >= 98.00) {
+          lowFactor = 0.92; highFactor = 1.08;
+        } else if (p >= 94.00) {
+          lowFactor = 0.90; highFactor = 1.10;
+        } else if (p >= 90.00) {
+          lowFactor = 0.88; highFactor = 1.12;
+        } else if (p >= 60.00) {
+          lowFactor = 0.85; highFactor = 1.15;
+        } else {
+          lowFactor = 0.82; highFactor = 1.18;
+        }
+        break;
+      }
+    }
+
+    centralRank = Math.round(centralRank);
+    var minRank = Math.max(1, Math.round(centralRank * lowFactor));
+    var maxRank = Math.min(TOTAL, Math.round(centralRank * highFactor));
+    if (minRank > maxRank) { var tmp = minRank; minRank = maxRank; maxRank = tmp; }
+
+    var positionText = '';
+    var bandTitle = '';
+    var bandText = '';
+
+    if (p >= 99.90) {
+      positionText = 'Top 0.1% of all candidates';
+      bandTitle = 'Elite Zone — Top ~2,000 Ranks';
+      bandText = 'This is the pinnacle zone, typically overlapping with the very top few thousand ranks nationally. Candidates here are generally competitive for the strongest NIT/IIIT programmes and are strong contenders for JEE Advanced as well. Final outcomes depend on official NTA normalization and actual cutoffs during JoSAA counselling.';
+    } else if (p >= 99.50) {
+      positionText = 'Top 0.5% of all candidates';
+      bandTitle = 'Outstanding Zone — AIR ~2,000–8,000';
+      bandText = 'A very strong profile often used as a benchmark in expert analyses for high-demand branches at top NITs and IIITs. This zone is widely associated with excellent JoSAA options across CS, ECE, and other sought-after branches at premier institutes.';
+    } else if (p >= 99.00) {
+      positionText = 'Top 1% of all candidates';
+      bandTitle = 'Excellent Zone — AIR ~8,000–20,000';
+      bandText = 'Scoring in the 99+ percentile zone places you among the top 1% nationally. This is a high-impact range with competitive options at multiple NITs, IIITs, and top GFTIs. Branch flexibility can significantly expand your choices during counselling.';
+    } else if (p >= 98.00) {
+      positionText = 'Top 2% of all candidates';
+      bandTitle = 'Very Strong Zone — AIR ~20,000–50,000';
+      bandText = 'This percentile range is often associated with strong NIT and IIIT opportunities across several branches, depending on category and home state quota. Many reputed institutes have closing ranks within this band.';
+    } else if (p >= 96.00) {
+      positionText = 'Top 4% of all candidates';
+      bandTitle = 'Strong Zone — AIR ~50,000–1,00,000';
+      bandText = 'A solid percentile range where many NITs (particularly newer ones), IIITs, and well-regarded GFTIs remain accessible depending on branch and category preferences.';
+    } else if (p >= 94.00) {
+      positionText = 'Top 6% of all candidates';
+      bandTitle = 'Competitive Zone — AIR ~1,00,000–1,60,000';
+      bandText = 'This range offers meaningful opportunities at several GFTIs, newer NITs, and state-level engineering institutes with strong placement records.';
+    } else if (p >= 90.00) {
+      positionText = 'Top 10% of all candidates';
+      bandTitle = 'Decent Zone — AIR ~1,60,000–2,50,000';
+      bandText = 'Crossing the 90th percentile is a commendable achievement. At this level, GFTIs, state engineering colleges, and well-regarded private universities are realistic options.';
+    } else if (p >= 80.00) {
+      positionText = 'Top 20% of all candidates';
+      bandTitle = 'Above Average Zone — AIR ~2,50,000–5,00,000';
+      bandText = 'Central institute options become limited at this percentile, but many reputed state-level universities and private engineering colleges are accessible.';
+    } else if (p >= 60.00) {
+      positionText = 'Top 40% of all candidates';
+      bandTitle = 'Average Zone — State & Private Options';
+      bandText = 'In this range, focus shifts to state-level universities and private engineering institutions. If another attempt is possible, targeted preparation can meaningfully improve your standing.';
+    } else if (p >= 40.00) {
+      positionText = 'Above median';
+      bandTitle = 'Below Average Zone';
+      bandText = 'While above the median, options at centrally funded institutes are very limited. Private engineering colleges and state-level institutions form the primary pool.';
+    } else {
+      positionText = 'Below median';
+      bandTitle = 'Needs Significant Improvement';
+      bandText = 'This score range indicates substantial room for growth. Prioritize building strong conceptual foundations in Physics, Chemistry, and Mathematics.';
+    }
+
+    return {
+      central: centralRank,
+      lower: minRank,
+      upper: maxRank,
+      positionText: positionText,
+      bandTitle: bandTitle,
+      bandText: bandText
+    };
+  }
+
+  // ===== CATEGORY RANK =====
+  function estimateCategoryRankRange(centralCRLRank, categoryCode, totalCandidates) {
+    var fractions = {
+      'GEN': 1.0,
+      'GEN-EWS': 0.10,
+      'OBC-NCL': 0.27,
+      'SC': 0.15,
+      'ST': 0.075,
+      'GEN-PWD': 0.03
+    };
+
+    var frac = fractions[categoryCode] || 1.0;
+
+    if (categoryCode === 'GEN') {
+      return { lower: null, upper: null, label: 'GEN (same as CRL)' };
+    }
+
+    var categorySize = Math.round(totalCandidates * frac);
+    var catCentral = Math.round(categorySize * (centralCRLRank / totalCandidates));
+    catCentral = Math.max(1, catCentral);
+
+    var catLow = Math.max(1, Math.round(catCentral * 0.82));
+    var catHigh = Math.min(categorySize, Math.round(catCentral * 1.18));
+    if (catLow > catHigh) { var tmp = catLow; catLow = catHigh; catHigh = tmp; }
+
+    return { lower: catLow, upper: catHigh, label: categoryCode };
+  }
+
+  // ===== JEE ADVANCED ELIGIBILITY =====
+  function getAdvancedEligibility(minRank, maxRank) {
+    if (maxRank <= 200000) {
+      return {
+        status: 'likely',
+        text: 'Likely Eligible',
+        desc: 'Your entire estimated rank range falls within the top 2,50,000. Based on this Aspiro estimate, you are likely to qualify for JEE Advanced 2026, subject to official confirmation.'
+      };
+    } else if (minRank <= 260000) {
+      return {
+        status: 'borderline',
+        text: 'Borderline',
+        desc: 'Your estimated rank range overlaps with the top 2,50,000 threshold. Eligibility will depend on your exact official rank and category-wise distribution.'
+      };
+    } else {
+      return {
+        status: 'unlikely',
+        text: 'Unlikely',
+        desc: 'Most of your estimated rank range falls beyond the top 2,50,000. Based on this Aspiro estimate, JEE Advanced eligibility appears unlikely, though official results may differ.'
+      };
+    }
+  }
+
+  // ===== COLLEGE ZONE =====
+  function getCollegeZone(percentile, centralRank) {
+    if (percentile >= 98 || centralRank <= 50000) {
+      return {
+        cls: 'zone-top',
+        label: 'Likely Top NIT / IIIT Zone',
+        text: 'Students in this zone typically use JoSAA/CSAB data to target established NITs, IIITs, and high-demand branches. Outcomes still depend heavily on category, home state, and branch preferences during counselling.'
+      };
+    } else if (percentile >= 94 || centralRank <= 160000) {
+      return {
+        cls: 'zone-mid',
+        label: 'Mid NIT / IIIT + Strong State Govt Colleges Zone',
+        text: 'This zone often maps to newer NITs, several IIITs, well-regarded GFTIs, and strong state government engineering colleges.'
+      };
+    } else {
+      return {
+        cls: 'zone-lower',
+        label: 'Primarily State & Private Colleges Zone',
+        text: 'At this level, state-level engineering colleges and reputed private institutions form the primary pool. Participation in state counselling processes can widen your options.'
+      };
+    }
+  }
+
+  // ===== FORMAT RANK =====
+  function formatRank(n) {
+    if (n >= 100000) {
+      return (n / 100000).toFixed(1).replace(/\.0$/, '') + ' lakh';
+    }
+    return n.toLocaleString('en-IN');
+  }
+
+  // ===== WHAT-IF SIMULATOR =====
+  function buildWhatIfCards(score, attempt, difficulty) {
+    var variations = [
+      { label: 'Conservative (−20)', delta: -20 },
+      { label: 'Slightly Lower (−10)', delta: -10 },
+      { label: 'Your Score', delta: 0, highlight: true },
+      { label: 'Slightly Higher (+10)', delta: +10 },
+      { label: 'Optimistic (+20)', delta: +20 }
+    ];
+
+    var container = document.getElementById('whatifCards');
+    container.innerHTML = '';
+
+    for (var i = 0; i < variations.length; i++) {
+      var v = variations[i];
+      var adjScore = clamp(score + v.delta, 0, 300);
+      var pct = estimatePercentileFromScore(adjScore, attempt);
+      pct = applyDifficultyAdjustment(pct, difficulty);
+      var rk = getEstimatedRankRange(pct);
+
+      var card = document.createElement('div');
+      card.className = 'wif-card' + (v.highlight ? ' highlight' : '');
+      card.innerHTML =
+        '<div class="wif-label">' + v.label + '</div>' +
+        '<div class="wif-score">' + adjScore + '/300</div>' +
+        '<div class="wif-pct">' + pct.toFixed(2) + ' %ile</div>' +
+        '<div class="wif-rank">AIR ~' + formatRank(rk.lower) + ' – ' + formatRank(rk.upper) + '</div>';
+      container.appendChild(card);
+    }
+  }
+
+  // ===== ACCURACY HINT =====
+  function buildAccuracyHint(score, attempt, difficulty) {
+    var p0 = applyDifficultyAdjustment(estimatePercentileFromScore(score, attempt), difficulty);
+    var scorePlus = clamp(score + 10, 0, 300);
+    var p1 = applyDifficultyAdjustment(estimatePercentileFromScore(scorePlus, attempt), difficulty);
+
+    var r0 = getEstimatedRankRange(p0).central;
+    var r1 = getEstimatedRankRange(p1).central;
+
+    var deltaP = Math.round((p1 - p0) * 100) / 100;
+    var deltaR = Math.abs(r1 - r0);
+    deltaR = Math.round(deltaR / 100) * 100;
+
+    var text = 'At your current score of ' + score + ', gaining +10 marks would shift your percentile by roughly ';
+    text += (deltaP >= 0 ? '+' : '') + deltaP.toFixed(2) + ' points';
+    text += ' and improve your rank by approximately ' + formatRank(deltaR) + ' positions in the Aspiro model.';
+
+    document.getElementById('accuracyHintText').textContent = text;
+  }
+
+  // ===== SHARE SNAPSHOT =====
+  function buildShareText(data, format) {
+    var header = (format === 'whatsapp')
+      ? '*JEE Main 2026 Session 1 – Aspiro Estimate*'
+      : 'JEE Main 2026 Session 1 – Aspiro Estimate';
+
+    var lines = [
+      header,
+      '',
+      (format === 'whatsapp' ? '*Score:* ' : 'Score: ') + data.score + ' / 300',
+      (format === 'whatsapp' ? '*Percentile:* ' : 'Percentile: ') + '~' + data.percentile,
+      (format === 'whatsapp' ? '*AIR (CRL):* ' : 'AIR (CRL): ') + '~' + formatRank(data.rankLower) + ' – ' + formatRank(data.rankUpper),
+    ];
+
+    if (data.catLabel && data.catLabel !== 'GEN (same as CRL)') {
+      lines.push((format === 'whatsapp' ? '*Category (' + data.catLabel + ') rank:* ' : 'Category (' + data.catLabel + ') rank: ')
+        + '~' + formatRank(data.catLower) + ' – ' + formatRank(data.catUpper));
+    }
+
+    lines.push((format === 'whatsapp' ? '*Attempt:* ' : 'Attempt: ') + data.attemptLabel + ' | Difficulty: ' + data.difficulty);
+    lines.push((format === 'whatsapp' ? '*JEE Advanced:* ' : 'JEE Advanced: ') + data.advancedText);
+    lines.push('');
+    lines.push('Powered by Aspiro (Blackvault) | Built by Adarsh Kushwah');
+    lines.push('Note: Independent estimate, not an official NTA result.');
+
+    return lines.join('\n');
+  }
+
+  window.copySnapshot = function(format) {
+    if (!lastResultData) return;
+    var text = buildShareText(lastResultData, format);
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showCopyToast();
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  };
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showCopyToast(); } catch(e) { alert('Copy failed. Please copy manually.'); }
+    document.body.removeChild(ta);
+  }
+
+  function showCopyToast() {
+    var toast = document.getElementById('copyToast');
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 2200);
+  }
+
+  // ===== LOCAL HISTORY =====
+  var STORAGE_KEY = 'aspiro_jee2026_history';
+
+  function saveToHistory(data) {
+    try {
+      var history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      history.unshift({
+        ts: Date.now(),
+        score: data.score,
+        percentile: data.percentile,
+        centralRank: data.centralRank,
+        category: data.catLabel,
+        attempt: data.attemptLabel
+      });
+      if (history.length > 5) history = history.slice(0, 5);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    } catch(e) {}
+  }
+
+  function renderRecentHistory() {
+    try {
+      var history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      var box = document.getElementById('recentBox');
+      var container = document.getElementById('recentEntries');
+      var trend = document.getElementById('recentTrend');
+
+      if (!history.length) {
+        box.classList.remove('visible');
+        return;
+      }
+
+      box.classList.add('visible');
+      container.innerHTML = '';
+
+      var count = Math.min(history.length, 5);
+      for (var i = 0; i < count; i++) {
+        var h = history[i];
+        var d = new Date(h.ts);
+        var timeStr = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ', ' +
+                      d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+        var entry = document.createElement('div');
+        entry.className = 'recent-entry';
+        entry.innerHTML =
+          '<span class="re-time">' + timeStr + '</span>' +
+          '<span class="re-data">Score: ' + h.score + '/300 → ~' + h.percentile + ' %ile → AIR ~' + formatRank(h.centralRank) + '</span>';
+        container.appendChild(entry);
+      }
+
+      if (history.length >= 2) {
+        var first = history[history.length - 1];
+        var last = history[0];
+        var diff = first.centralRank - last.centralRank;
+        if (diff > 0) {
+          trend.style.display = 'block';
+          trend.textContent = '📈 Trend: Your estimated rank has improved from ~' + formatRank(first.centralRank) + ' to ~' + formatRank(last.centralRank) + ' over your last ' + history.length + ' estimates.';
+          trend.style.color = 'var(--success)';
+        } else if (diff < 0) {
+          trend.style.display = 'block';
+          trend.textContent = '📉 Trend: Your estimated rank moved from ~' + formatRank(first.centralRank) + ' to ~' + formatRank(last.centralRank) + ' over your last ' + history.length + ' estimates.';
+          trend.style.color = 'var(--error)';
+        } else {
+          trend.style.display = 'block';
+          trend.textContent = '➡️ Trend: Your estimated rank has remained stable around ~' + formatRank(last.centralRank) + '.';
+          trend.style.color = 'var(--accent)';
+        }
+      } else {
+        trend.style.display = 'none';
+      }
+    } catch(e) {
+      document.getElementById('recentBox').classList.remove('visible');
+    }
+  }
+
+  renderRecentHistory();
+
+  // ===== GET SELECTED VALUES =====
+  function getSelectedDifficulty() {
+    var checked = document.querySelector('#difficultyPills input[name="difficulty"]:checked');
+    return checked ? checked.value : 'moderate';
+  }
+
+  function getSelectedAttempt() {
+    return document.getElementById('attemptSelect').value;
+  }
+
+  function getSelectedCategory() {
+    return document.getElementById('categorySelect').value;
+  }
+
+  function getAttemptLabel(val) {
+    var map = {
+      's1-jan-1': 'Session 1 – Jan Shift 1',
+      's1-jan-2': 'Session 1 – Jan Shift 2',
+      's1-apr-1': 'Session 1 – April Shift 1',
+      's1-apr-2': 'Session 1 – April Shift 2'
+    };
+    return map[val] || val;
+  }
+
+  // ===== MAIN ESTIMATION FUNCTION =====
+  window.estimatePercentileAndRank = function() {
+    if (computedScore === null) return;
+
+    var difficulty = getSelectedDifficulty();
+    var attempt = getSelectedAttempt();
+    var category = getSelectedCategory();
+    var TOTAL = 1400000;
+
+    var rawPercentile = estimatePercentileFromScore(computedScore, attempt);
+    var adjustedPercentile = applyDifficultyAdjustment(rawPercentile, difficulty);
+    var displayPercentile = Math.round(adjustedPercentile * 100) / 100;
+
+    var diffRow = document.getElementById('resDiffRow');
+    if (difficulty !== 'moderate' || attempt !== 's1-jan-2') {
+      diffRow.style.display = 'flex';
+      var parts = [];
+      if (difficulty !== 'moderate') parts.push('Difficulty: ' + difficulty.charAt(0).toUpperCase() + difficulty.slice(1));
+      parts.push('Shift: ' + getAttemptLabel(attempt));
+      document.getElementById('resDiffAdj').textContent = parts.join(' | ');
+    } else {
+      diffRow.style.display = 'none';
+    }
+
+    document.getElementById('resScore').textContent = computedScore + ' / 300';
+    document.getElementById('resPercentile').textContent = displayPercentile.toFixed(2) + ' percentile';
+
+    var barWidth = clamp(displayPercentile, 0, 100);
+    document.getElementById('pBarFill').style.width = barWidth + '%';
+    document.getElementById('pBarLabel').textContent = displayPercentile.toFixed(2) + '%';
+
+    var rankData = getEstimatedRankRange(displayPercentile);
+
+    document.getElementById('resRank').textContent = formatRank(rankData.lower) + ' – ' + formatRank(rankData.upper);
+    document.getElementById('resPosition').textContent = rankData.positionText;
+
+    document.getElementById('bandTitle').textContent = rankData.bandTitle;
+    document.getElementById('bandText').textContent = rankData.bandText;
+
+    var catData = estimateCategoryRankRange(rankData.central, category, TOTAL);
+    var catRankEl = document.getElementById('resCatRank');
+
+    if (category === 'GEN') {
+      catRankEl.textContent = 'Same as CRL (General category)';
+      catRankEl.style.fontSize = '0.88rem';
+    } else {
+      catRankEl.textContent = formatRank(catData.lower) + ' – ' + formatRank(catData.upper) + ' (' + category + ')';
+      catRankEl.style.fontSize = '1rem';
+    }
+
+    var advData = getAdvancedEligibility(rankData.lower, rankData.upper);
+    var advEl = document.getElementById('advEligibility');
+    advEl.textContent = advData.text;
+    advEl.className = 'ab-value eligibility-' + advData.status;
+    document.getElementById('advEligText').textContent = advData.desc;
+
+    var zoneData = getCollegeZone(displayPercentile, rankData.central);
+    document.getElementById('collegeZoneBadge').innerHTML = '<span class="zone-badge ' + zoneData.cls + '">' + zoneData.label + '</span>';
+    document.getElementById('collegeZoneText').textContent = zoneData.text;
+
+    buildAccuracyHint(computedScore, attempt, difficulty);
+    buildWhatIfCards(computedScore, attempt, difficulty);
+
+    var attemptLabel = getAttemptLabel(attempt);
+    var resultData = {
+      score: computedScore,
+      percentile: displayPercentile.toFixed(2),
+      rankLower: rankData.lower,
+      rankUpper: rankData.upper,
+      centralRank: rankData.central,
+      catLabel: category === 'GEN' ? 'GEN (same as CRL)' : category,
+      catLower: catData.lower,
+      catUpper: catData.upper,
+      attemptLabel: attemptLabel,
+      difficulty: difficulty.charAt(0).toUpperCase() + difficulty.slice(1),
+      advancedText: advData.text
+    };
+    lastResultData = resultData;
+
+    document.getElementById('sharePreview').textContent = buildShareText(resultData, 'plain');
+
+    saveToHistory(resultData);
+    renderRecentHistory();
+
+    var panel = document.getElementById('percentileRankPanel');
+    panel.classList.add('visible');
+    panel.classList.add('animate-in');
+
+    setStep(4);
+
+    announce('Aspiro estimate complete. Percentile: ' + displayPercentile.toFixed(2) + '. Rank range: ' + formatRank(rankData.lower) + ' to ' + formatRank(rankData.upper) + '. ' + rankData.positionText + '. JEE Advanced: ' + advData.text + '.');
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ===== RESET =====
+  window.resetCalculator = function() {
+    computedScore = null;
+    computedMcqScore = null;
+    computedNumScore = null;
+    lastResultData = null;
+    clearErrors();
+
+    ['mcqAttempted', 'mcqCorrect', 'mcqIncorrect', 'numAttempted', 'numCorrect'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+
+    document.getElementById('categorySelect').value = 'GEN';
+    document.getElementById('attemptSelect').value = 's1-jan-2';
+
+    document.querySelectorAll('#difficultyPills .pill-option').forEach(function(p) { p.classList.remove('active'); });
+    var modPill = document.querySelector('#difficultyPills .pill-option[data-val="moderate"]');
+    if (modPill) { modPill.classList.add('active'); modPill.querySelector('input').checked = true; }
+
+    document.getElementById('scoreResults').classList.remove('visible', 'animate-in');
+    document.getElementById('percentileRankPanel').classList.remove('visible', 'animate-in');
+
+    var wifBody = document.getElementById('whatifBody');
+    wifBody.classList.remove('open');
+    wifBody.style.maxHeight = '0';
+    wifBody.style.padding = '0 1.25rem';
+    document.getElementById('wifIcon').textContent = '+';
+
+    setStep(1);
+    document.getElementById('pBarFill').style.width = '0%';
+
+    announce('Calculator reset. Enter your question details to begin.');
+    document.getElementById('calculator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  // ===== INPUT LIVE VALIDATION =====
+  var errorMap = {
+    'mcqAttempted': 'errMcqAttempted',
+    'mcqCorrect': 'errMcqCorrect',
+    'mcqIncorrect': 'errMcqIncorrect',
+    'numAttempted': 'errNumAttempted',
+    'numCorrect': 'errNumCorrect'
+  };
+
+  Object.keys(errorMap).forEach(function(inputId) {
+    document.getElementById(inputId).addEventListener('input', function() {
+      this.classList.remove('input-error');
+      var errEl = document.getElementById(errorMap[inputId]);
+      if (errEl) { errEl.classList.remove('visible'); errEl.textContent = ''; }
+    });
+  });
+
+})();
+</script>
+
+</body>
+</html>
